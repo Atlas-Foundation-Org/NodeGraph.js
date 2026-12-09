@@ -33,6 +33,12 @@ Although it is easy to create new node types, NodeGraph.js comes with some defau
 NodeGraph.js exports graphs as JSON, which can be executed natively in **Unity**. 
 Check out the [`UnityRuntime/`](./UnityRuntime) directory for the C# implementation. This allows designers to visually build logic in the browser and run it at native speed in their game.
 
+## Tools & Scripts
+This repository comes with several utility scripts to improve Developer Experience (DevEx):
+*   `node tools/validate-graph.js <file>`: Validates a graph JSON file (checks for duplicate IDs, missing nodes).
+*   `node tools/generate-node.js <name>`: Generates a boilerplate custom node.
+*   `./tools/cleanup-logs.sh`: Cleans up old log files (Linux/Mac).
+
 ## Getting Started
 
 ### Prerequisites
