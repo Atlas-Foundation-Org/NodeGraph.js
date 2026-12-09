@@ -1,56 +1,78 @@
-# litegraph.js
 
-A library in Javascript to create graphs in the browser similar to Unreal Blueprints. Nodes can be programmed easily and it includes an editor to construct and tests the graphs.
+# NodeGraph.js
 
-It can be integrated easily in any existing web applications and graphs can be run without the need of the editor.
+A modern, lightweight graph node editor for the web, similar to Unreal Blueprints or PureData. 
+*(Modernized fork of the original LiteGraph.js by Javi Agenjo).*
 
-Try it in the [demo site](https://tamats.com/projects/litegraph/editor).
+Nodes can be programmed easily, and it includes an editor to construct and test graphs. It can be integrated easily into any existing web application, and graphs can be run without the need for the editor.
 
-![Node Graph](imgs/node_graph_example.png "WebGLStudio")
+![Node Graph](imgs/node_graph_example.png "NodeGraph.js")
 
 ## Features
-- Renders on Canvas2D (zoom in/out and panning, easy to render complex interfaces, can be used inside a WebGLTexture)
-- Easy to use editor (searchbox, keyboard shortcuts, multiple selection, context menu, ...)
-- Optimized to support hundreds of nodes per graph (on editor but also on execution)
-- Customizable theme (colors, shapes, background)
-- Callbacks to personalize every action/drawing/event of nodes
-- Subgraphs (nodes that contain graphs themselves)
-- Live mode system (hides the graph but calls nodes to render whatever they want, useful to create UIs)
-- Graphs can be executed in NodeJS
-- Highly customizable nodes (color, shape, slots vertical or horizontal, widgets, custom rendering)
-- Easy to integrate in any JS application (one single file, no dependencies)
-- Typescript support
+- **Canvas2D Rendering**: Zoom in/out, panning, easy to render complex interfaces, can be used inside a WebGLTexture.
+- **Easy to use editor**: Searchbox, keyboard shortcuts, multiple selection, context menu, etc.
+- **Optimized**: Supports hundreds of nodes per graph (both in editor and execution).
+- **Customizable theme**: Colors, shapes, background.
+- **Callbacks**: Personalize every action/drawing/event of nodes.
+- **Subgraphs**: Nodes that contain graphs themselves.
+- **Live mode system**: Hides the graph but calls nodes to render whatever they want (useful for UIs).
+- **Server-side ready**: Graphs can be executed in Node.js.
+- **Highly customizable nodes**: Color, shape, slots vertical or horizontal, widgets, custom rendering.
+- **Easy to integrate**: Works in any JS application.
+- **TypeScript support**: Fully typed for modern development.
 
 ## Nodes provided
-Although it is easy to create new node types, LiteGraph comes with some default nodes that could be useful for many cases:
-- Interface (Widgets)
-- Math (trigonometry, math operations)
-- Audio (AudioAPI and MIDI)
-- 3D Graphics (Postprocessing in WebGL)
-- Input (read Gamepad)
+Although it is easy to create new node types, NodeGraph.js comes with some default nodes:
+- **Interface** (Widgets)
+- **Math** (Trigonometry, math operations)
+- **Audio** (AudioAPI and MIDI)
+- **3D Graphics** (Postprocessing in WebGL)
+- **Input** (Read Gamepad)
 
-## Installation
+## Unity Integration (C# Runtime)
+NodeGraph.js exports graphs as JSON, which can be executed natively in **Unity**. 
+Check out the [`UnityRuntime/`](./UnityRuntime) directory for the C# implementation. This allows designers to visually build logic in the browser and run it at native speed in their game.
 
-You can install it using npm 
+## Getting Started
+
+### Prerequisites
+- Node.js (v18 or higher)
+- Docker (optional, for containerized deployment)
+
+### Installation (Local Development)
+```bash
+git clone https://github.com/HvKOkla/NodeGraph.js.git
+cd NodeGraph.js
+npm install
+npm run dev
 ```
-npm install litegraph.js
+Open `http://localhost:5173` to see the landing page, and click on "Open Module Editor" to launch the editor.
+
+### Build for Production
+```bash
+npm run build
 ```
 
-Or downloading the ```build/litegraph.js``` and ```css/litegraph.css``` version from this repository.
+### Run with Docker
+```bash
+docker build -t nodegraph .
+docker run -p 8080:80 nodegraph
+```
 
-## First project ##
+## First Project
 
 ```html
 <html>
 <head>
-	<link rel="stylesheet" type="text/css" href="litegraph.css">
-	<script type="text/javascript" src="litegraph.js"></script>
+	<link rel="stylesheet" type="text/css" href="nodegraph.css">
+	<script type="module" src="nodegraph.js"></script>
 </head>
 <body style='width:100%; height:100%'>
 <canvas id='mycanvas' width='1024' height='720' style='border: 1px solid'></canvas>
-<script>
-var graph = new LGraph();
+<script type="module">
+import { LGraph, LGraphCanvas, LiteGraph } from './src/nodegraph.js';
 
+var graph = new LGraph();
 var canvas = new LGraphCanvas("#mycanvas", graph);
 
 var node_const = LiteGraph.createNode("basic/const");
@@ -62,22 +84,22 @@ var node_watch = LiteGraph.createNode("basic/watch");
 node_watch.pos = [700,200];
 graph.add(node_watch);
 
-node_const.connect(0, node_watch, 0 );
+node_const.connect(0, node_watch, 0);
 
-graph.start()
+graph.start();
 </script>
 </body>
 </html>
 ```
 
 ## How to code a new Node type
-
 Here is an example of how to build a node that sums two inputs:
 
 ```javascript
+import { LiteGraph } from './src/nodegraph.js';
+
 //node constructor class
-function MyAddNode()
-{
+function MyAddNode() {
   this.addInput("A","number");
   this.addInput("B","number");
   this.addOutput("A+B","number");
@@ -88,97 +110,28 @@ function MyAddNode()
 MyAddNode.title = "Sum";
 
 //function to call when the node is executed
-MyAddNode.prototype.onExecute = function()
-{
-  var A = this.getInputData(0);
-  if( A === undefined )
-    A = 0;
-  var B = this.getInputData(1);
-  if( B === undefined )
-    B = 0;
+MyAddNode.prototype.onExecute = function() {
+  var A = this.getInputData(0) || 0;
+  var B = this.getInputData(1) || 0;
   this.setOutputData( 0, A + B );
 }
 
 //register in the system
-LiteGraph.registerNodeType("basic/sum", MyAddNode );
-
+LiteGraph.registerNodeType("basic/sum", MyAddNode);
 ```
-
-or you can wrap an existing function:
-
-```js
-function sum(a,b)
-{
-   return a+b;
-}
-
-LiteGraph.wrapFunctionAsNode("math/sum",sum, ["Number","Number"],"Number");
-```
-
-## Server side
-
-It also works server-side using NodeJS although some nodes do not work in server (audio, graphics, input, etc).
-
-```js
-var LiteGraph = require("./litegraph.js").LiteGraph;
-
-var graph = new LiteGraph.LGraph();
-
-var node_time = LiteGraph.createNode("basic/time");
-graph.add(node_time);
-
-var node_console = LiteGraph.createNode("basic/console");
-node_console.mode = LiteGraph.ALWAYS;
-graph.add(node_console);
-
-node_time.connect( 0, node_console, 1 );
-
-graph.start()
-```
-
 
 ## Projects using it
-
-### [comfyUI](https://github.com/comfyanonymous/ComfyUI)
-![screenshot](https://github.com/comfyanonymous/ComfyUI/blob/6efe561c2a7321501b1b27f47039c7616dda1860/comfyui_screenshot.png)
-
-### [webglstudio.org](http://webglstudio.org)
-
-![WebGLStudio](imgs/webglstudio.gif "WebGLStudio")
-
-### [MOI Elephant](http://moiscript.weebly.com/elephant-systegraveme-nodal.html)
-
-![MOI Elephant](imgs/elephant.gif "MOI Elephant")
-
-### Mynodes
-
-![MyNodes](imgs/mynodes.png "MyNodes")
+- [comfyUI](https://github.com/comfyanonymous/ComfyUI) (The original LiteGraph powers ComfyUI's node system)
+- [webglstudio.org](http://webglstudio.org)
 
 ## Utils
------
-
-It includes several commands in the utils folder to generate doc, check errors and build minifyed version.
-
-
-## Demo
------
-The demo includes some examples of graphs. In order to try them you can visit [demo site](http://tamats.com/projects/litegraph/editor) or install it on your local computer, to do so you need `git`, `node` and `npm`. Given those dependencies are installed, run the following commands to try it out:
-```sh
-$ git clone https://github.com/jagenjo/litegraph.js.git
-$ cd litegraph.js
-$ npm install
-$ node utils/server.js
-Example app listening on port 80!
-```
-Open your browser and point it to http://localhost:8000/. You can select a demo from the dropdown at the top of the page.
+The `utils/` folder contains several commands to generate docs, check errors, and build the minified version.
 
 ## Feedback
---------
-
-You can write any feedback to javi.agenjo@gmail.com
+You can write any feedback or open an issue directly on the [GitHub Repository](https://github.com/HvKOkla/NodeGraph.js).
 
 ## Contributors
-
+- **HvK_Okla** (Modernization, Vite migration, Unity C# runtime)
 - atlasan
 - kriffe
 - rappestad
@@ -188,5 +141,9 @@ You can write any feedback to javi.agenjo@gmail.com
 - ilyabesk
 - gausszhou
 
+## 🙏 Credits
+NodeGraph.js is a modernized fork of the original **LiteGraph.js** created by Javi Agenjo. 
+See [CREDITS.md](./CREDITS.md) for the full list of acknowledgements and third-party libraries.
 
-
+## License
+MIT
