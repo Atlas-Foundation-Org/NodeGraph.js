@@ -14420,5 +14420,6 @@ if (typeof exports != "undefined") {
     exports.DragAndScale = this.DragAndScale;
     exports.LGraphCanvas = this.LGraphCanvas;
     exports.ContextMenu = this.ContextMenu;
+	export { LiteGraph };
 }
 

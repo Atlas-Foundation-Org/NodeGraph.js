@@ -1,6 +1,4 @@
-//basic nodes
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
     //Constant
     function Time() {
@@ -1766,5 +1764,4 @@ LiteGraph.registerNodeType("basic/jsonparse", JSONParse);
     };
 
     LiteGraph.registerNodeType("basic/CompareValues", GenericCompare);
-    
-})(this);
+   

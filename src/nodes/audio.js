@@ -1,7 +1,6 @@
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
-    var LGAudio = {};
+var LGAudio = {};
     global.LGAudio = LGAudio;
 
     LGAudio.getAudioContext = function() {

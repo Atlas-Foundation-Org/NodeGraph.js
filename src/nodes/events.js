@@ -1,6 +1,4 @@
-//event related nodes
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
     //Show value inside the debug console
     function LogEvent() {
