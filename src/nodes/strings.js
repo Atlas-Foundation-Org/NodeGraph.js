@@ -1,6 +1,4 @@
-//basic nodes
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
     function toString(a) {
 		if(a && a.constructor === Object)
@@ -146,5 +144,3 @@
     };
 
     LiteGraph.registerNodeType("string/toTable", StringToTable);
-
-})(this);

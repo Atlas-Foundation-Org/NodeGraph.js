@@ -1,5 +1,4 @@
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
     //Converter
     function Converter() {
@@ -1329,5 +1328,3 @@
     };
 
     LiteGraph.registerNodeType("math3d/xyzw-to-vec4", Math3DXYZWToVec4);
-
-})(this);

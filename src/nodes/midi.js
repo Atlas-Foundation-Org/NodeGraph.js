@@ -1,5 +1,4 @@
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
     var MIDI_COLOR = "#243";
 
     function MIDIEvent(data) {
@@ -1583,4 +1582,3 @@
     function now() {
         return window.performance.now();
     }
-})(this);

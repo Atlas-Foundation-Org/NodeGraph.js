@@ -1,5 +1,4 @@
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
     function Selector() {
         this.addInput("sel", "number");
@@ -198,4 +197,3 @@
         }
     };
     LiteGraph.registerNodeType("logic/IF", logicBranch);
-})(this);

@@ -1,5 +1,4 @@
 
-(function(global) {
     // *************************************************************
     //   LiteGraph CLASS                                     *******
     // *************************************************************
@@ -14420,6 +14419,6 @@ if (typeof exports != "undefined") {
     exports.DragAndScale = this.DragAndScale;
     exports.LGraphCanvas = this.LGraphCanvas;
     exports.ContextMenu = this.ContextMenu;
-	export { LiteGraph };
+	export { LiteGraph, LGraph, LGraphNode, LGraphCanvas };
 }
 

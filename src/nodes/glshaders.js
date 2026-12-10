@@ -1,7 +1,4 @@
-(function(global) {
-
-    if (typeof GL == "undefined")
-		return;
+import { LiteGraph } from '../nodegraph.js';
 
     var LiteGraph = global.LiteGraph;
 	var LGraphCanvas = global.LGraphCanvas;
@@ -1833,7 +1830,5 @@ float iqnoise( in vec2 x, float u, float v ){\n\
 	}
 
 	registerShaderNode( "math/remap", LGraphShaderRemap );
-
-})(this);
 
 

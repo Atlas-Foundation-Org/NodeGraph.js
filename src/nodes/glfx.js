@@ -1,6 +1,4 @@
-(function(global) {
-    var LiteGraph = global.LiteGraph;
-    var LGraphTexture = global.LGraphTexture;
+import { LiteGraph } from '../nodegraph.js';
 
     //Works with Litegl.js to create WebGL nodes
     if (typeof GL != "undefined") {
@@ -785,4 +783,3 @@
         LiteGraph.registerNodeType("fx/vigneting", LGraphFXVigneting);
         global.LGraphFXVigneting = LGraphFXVigneting;
     }
-})(this);

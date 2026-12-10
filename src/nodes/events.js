@@ -553,7 +553,3 @@ LiteGraph.registerNodeType("events/waitAll", WaitAll);
 	}
 
     LiteGraph.registerNodeType("basic/data_store", DataStore);
-
-
-
-})(this);

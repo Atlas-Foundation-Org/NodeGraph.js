@@ -1,5 +1,4 @@
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
     function GamepadInput() {
         this.addOutput("left_x_axis", "number");
@@ -350,5 +349,3 @@
     };
 
     LiteGraph.registerNodeType("input/gamepad", GamepadInput);
-
-})(this);

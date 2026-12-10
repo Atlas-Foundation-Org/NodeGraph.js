@@ -1,6 +1,6 @@
 {
     "name": "nodegraph.js",
-   "version": "0.9.0-alpha",,
+   "version": "0.9.0-alpha",
     "description": "A modern graph node editor. Forked and modernized from LiteGraph.js.",
     "type": "module",
     "main": "./dist/nodegraph.js",

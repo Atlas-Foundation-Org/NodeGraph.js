@@ -1,5 +1,4 @@
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
 
 	function Math3DMat4()
@@ -569,5 +568,3 @@
     } //glMatrix
 	else if (LiteGraph.debug)
 		console.warn("No glmatrix found, some Math3D nodes may not work");
-
-})(this);

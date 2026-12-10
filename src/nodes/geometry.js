@@ -1,5 +1,4 @@
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
 	var view_matrix = new Float32Array(16);
 	var projection_matrix = new Float32Array(16);
@@ -1904,7 +1903,3 @@ function LGraphGeometryDisplace() {
 		}\
 	';
 	*/
-
-
-
-})(this);

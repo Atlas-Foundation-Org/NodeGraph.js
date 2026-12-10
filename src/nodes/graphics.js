@@ -1,5 +1,4 @@
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
     function GraphicsPlot() {
         this.addInput("A", "Number");
@@ -893,4 +892,4 @@
     };
 
     LiteGraph.registerNodeType("graphics/webcam", ImageWebcam);
-})(this);
+

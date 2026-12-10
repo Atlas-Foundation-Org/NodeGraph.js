@@ -1,6 +1,4 @@
-//event related nodes
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
     function LGWebSocket() {
         this.size = [60, 20];
@@ -422,7 +420,3 @@ HTTPRequestNode.prototype.onGetOutputs = function() {
 }
 
 LiteGraph.registerNodeType("network/httprequest", HTTPRequestNode);
-
-
-	
-})(this);

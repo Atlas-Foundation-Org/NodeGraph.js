@@ -1,24 +1,50 @@
+import { LiteGraph, LGraph, LGraphCanvas } from '../src/nodegraph.js';
+const graph = new LGraph();
+const container = document.getElementById("main");
+const canvasElement = document.createElement("canvas");
+canvasElement.width = container.clientWidth;
+canvasElement.height = container.clientHeight;
+container.appendChild(canvasElement);
 
-import '../src/nodegraph.js';
-import '../src/nodegraph-editor.js';
-import './js/defaults.js';
+const canvas = new LGraphCanvas(canvasElement, graph);
 
-// 3. Les nœuds
-import '../src/nodes/base.js';
-import '../src/nodes/events.js';
-import '../src/nodes/logic.js';
-import '../src/nodes/math.js';
-import '../src/nodes/math3d.js';
-import '../src/nodes/strings.js';
-import '../src/nodes/interface.js';
-import '../src/nodes/geometry.js';
-import '../src/nodes/graphics.js';
-import '../src/nodes/input.js';
-import '../src/nodes/midi.js';
-import '../src/nodes/audio.js';
-import '../src/nodes/network.js';
-import '../src/nodes/others.js';
+window.addEventListener('resize', () => {
+    canvasElement.width = container.clientWidth;
+    canvasElement.height = container.clientHeight;
+    canvas.setDirty(true, true);
+});
 
-// 4. Les démos
-import './js/demos.js';
-import './js/code.js';
+
+
+async function loadNodesSafely() {
+    const nodeFiles = [
+        'base', 'logic', 'events', 'math', 'math3d', 'strings', 
+        'interface', 'geometry', 'graphics', 'input', 'midi', 'audio', 'network', 'others'
+      
+    ];
+
+    for (const file of nodeFiles) {
+        try {
+            console.log(`Chargement des nœuds : ${file}.js...`);
+            await import(`../src/nodes/${file}.js`);
+            console.log(`Nœuds chargés : ${file}.js`);
+        } catch (error) {
+            console.warn(`Échec du chargement de ${file}.js :`, error.message);
+            
+        }
+    }
+    
+    console.log("Tous les nœuds ont été traités. L'éditeur est prêt.");
+}
+
+loadNodesSafely().then(() => {
+    
+    const node = LiteGraph.createNode("basic/const");
+    if (node) {
+        node.pos = [200, 200];
+        graph.add(node);
+        graph.start();
+    }
+});
+
+console.log("Éditeur initialisé (mode sécurisé) !");

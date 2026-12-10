@@ -1,6 +1,4 @@
-//widgets
-(function(global) {
-    var LiteGraph = global.LiteGraph;
+import { LiteGraph } from '../nodegraph.js';
 
     /* Button ****************/
 
@@ -795,4 +793,4 @@
     };
 
     LiteGraph.registerNodeType("widget/panel", WidgetPanel);
-})(this);
+
