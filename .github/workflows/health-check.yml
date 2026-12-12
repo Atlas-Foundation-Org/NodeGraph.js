@@ -9,7 +9,7 @@ jobs:
   check-health:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check Node.js version
         run: node -v
       - name: Check outdated dependencies
